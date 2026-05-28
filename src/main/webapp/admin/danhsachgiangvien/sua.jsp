@@ -7,7 +7,7 @@ prefix="c" %>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Sửa viện</title>
+    <title>Sửa giảng viên</title>
     <meta content="" name="description" />
     <meta content="" name="keywords" />
 
@@ -45,7 +45,7 @@ prefix="c" %>
   <div class="row">
     <div class="form-group col-md-6 mb-3">
       <label>Mã giảng viên</label>
-      <input type="text" class="form-control" name="MSGV" value="${gv.MSGV}" readonly/>
+      <input type="text" class="form-control" name="MSGV" value="${gv.MSGV}" />
       <c:if test="${not empty loiMSGV}">
         <small class="text-danger"><c:out value="${loiMSGV}" /></small>
       </c:if>
@@ -92,12 +92,12 @@ prefix="c" %>
     </div>
 
     <div class="form-group col-md-6 mb-3">
-  <label>Ngành học</label>
+  <label>Ngành</label>
 <select class="form-control" name="MaNganh">
   <c:forEach var="nganh" items="${danhSachNganh}">
     
     <option value="${nganh.MaNganh}"
-      <c:if test="${MaNganh == nganh.MaNganh}">selected</c:if>>
+      <c:if test="${nganh.MaNganh == gv.MaNganh}">selected</c:if>>
       ${nganh.TenNganh}
     </option>
   </c:forEach>

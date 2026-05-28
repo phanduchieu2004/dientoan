@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Map;
 
 import com.example.data.ChucNangSQL;
+import com.example.model.tblKhoa;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -34,11 +35,20 @@ public class Sua extends HttpServlet {
         String tenTruongKhoa = req.getParameter("TenTruongKhoa");
         String soDienThoaiKhoa = req.getParameter("SoDienThoaiKhoa");
         String emailKhoa = req.getParameter("EmailKhoa");
-        String ngayThanhLapKhoa = req.getParameter("NgayThanhLapKhoa");
+        String ngayThanhLapKhoa = sql.doiDinhDangNgay(req.getParameter("NgayThanhLapKhoa"));
         String moTaKhoa = req.getParameter("MoTaKhoa");
 
-        // sql.suaKhoa(maKhoa, tenKhoa, maVien, tenTruongKhoa, soDienThoaiKhoa,
-        // emailKhoa, ngayThanhLapKhoa, moTaKhoa);
+        tblKhoa khoa = new tblKhoa(req);
+        khoa.maKhoa = maKhoa;
+        khoa.tenKhoa = tenKhoa;
+        khoa.maVien = maVien;
+        khoa.tenTruongKhoa = tenTruongKhoa;
+        khoa.soDienThoaiKhoa = soDienThoaiKhoa;
+        khoa.emailKhoa = emailKhoa;
+        khoa.ngayThanhLapKhoa = ngayThanhLapKhoa;
+        khoa.moTaKhoa = moTaKhoa;
+        khoa.sua();
+
         req.getSession().setAttribute("thongBao", "Sửa khoa thành công");
         resp.sendRedirect(req.getContextPath() + "/admin/danhsachkhoa/index");
     }

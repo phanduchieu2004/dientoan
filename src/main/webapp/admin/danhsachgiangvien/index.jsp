@@ -63,7 +63,7 @@ prefix="c" %>
       <!-- Mục chính -->
       <section class="section dashboard">
         <form
-          action="${pageContext.request.contextPath}/admin/danhsachgiangvienx"
+          action="${pageContext.request.contextPath}/admin/danhsachgiangvien"
           method="post"
         >
           <button
@@ -165,7 +165,6 @@ prefix="c" %>
                                                    <td class="col text-center" scope="row">
                           <img
                             src="${pageContext.request.contextPath}/static/uploads/${gv.AnhGV}"
-                            alt="${gv.AnhGV}"
                             style="width: 60px; height: 70px; object-fit: cover"
                           />
                         </td>

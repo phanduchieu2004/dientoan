@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.example.data.ChucNangSQL;
+import com.example.model.tblGiangVien;
 import com.example.model.tblNganh;
 
 import jakarta.servlet.ServletException;
@@ -20,7 +21,15 @@ public class Index extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-                List<Map<String, Object>> danhsach = sql.hienThi("tblGiangVien");
+
+        // Kiểm tra đăng nhập
+        try {
+            sql.kiemTraDangNhap(req, resp);
+        } catch (Exception ex) {
+            System.out.println("Lỗi: " + ex.getMessage());
+        }
+
+        List<Map<String, Object>> danhsach = sql.hienThi("tblGiangVien");
         for (Map<String, Object> i : danhsach) {
             tblNganh nganh = new tblNganh();
             nganh.truyVanTheoMa(i.get("MaNganh").toString());
@@ -39,7 +48,9 @@ public class Index extends HttpServlet {
         String[] gv = req.getParameterValues("MSGV");
         if (gv != null) {
             for (String ma : gv) {
-                sql.xoaBanGhi("tblGiangVien", "MSGV = '" + ma + "'");
+                tblGiangVien giangVien = new tblGiangVien();
+                giangVien.msgv = ma;
+                giangVien.xoa();
             }
         }
         req.getSession().setAttribute("thongBao", "Xóa các khoa đã chọn thành công");
